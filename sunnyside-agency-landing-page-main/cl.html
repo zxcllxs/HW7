@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sunnyside</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600&family=Fraunces:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      font-size: 18px;
+      color: hsl(212, 27%, 19%);
+    }
+
+    /* HEADER */
+    header {
+      background-color: hsl(198, 62%, 50%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 30px 40px;
+      
+     
+    }
+
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      color: white;
+    }
+
+    .contact-btn {
+      background-color: white;
+      color: hsl(212, 27%, 19%);
+      padding: 12px 30px;
+      border-radius: 50px;
+      border: none;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .contact-btn:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+      color: white;
+    }
+
+    /* HERO */
+    .hero {
+      background-color: hsl(198, 62%, 50%);
+      padding: 80px 40px;
+      text-align: center;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      margin-bottom: 60px;
+    }
+
+    .arrow {
+      font-size: 40px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+
+    /* SECTIONS */
+    .section {
+      display: flex;
+      min-height: 600px;
+    }
+
+    .section-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px;
+    }
+
+    .section-content h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 40px;
+      font-weight: 900;
+      margin-bottom: 30px;
+    }
+
+    .section-content p {
+      color: hsl(213, 9%, 39%);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .learn-more {
+      display: inline-block;
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s;
+    }
+
+    .learn-more::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .section:nth-child(1) .learn-more::after {
+      background-color: hsl(7, 99%, 70%);
+    }
+
+    .section:nth-child(2) .learn-more::after {
+      background-color: hsl(51, 100%, 49%);
+    }
+
+    .section-image {
+      flex: 1;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* SERVICES */
+    .services {
+      display: flex;
+      min-height: 600px;
+    }
+
+    .service {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 80px;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+      color: hsl(167, 40%, 24%);
+    }
+
+    .service:last-child {
+      color: hsl(198, 62%, 26%);
+    }
+
+    .service h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 20px;
+    }
+
+    .service p {
+      line-height: 1.8;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 80px;
+      text-align: center;
+    }
+
+    .testimonials h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: hsl(212, 27%, 19%);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 60px;
+    }
+
+    .testimonials-container {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .testimonial {
+      flex: 1;
+      min-width: 250px;
+      max-width: 320px;
+    }
+
+    .testimonial img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin-bottom: 30px;
+    }
+
+    .testimonial p {
+      color: hsl(213, 9%, 39%);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+
+    .testimonial h4 {
+      font-family: 'Fraunces', serif;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .testimonial span {
+      color: hsl(213, 9%, 39%);
+      font-size: 14px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: flex;
+    }
+
+    .gallery img {
+      flex: 1;
+      width: 25%;
+      height: auto;
+      display: block;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: hsl(167, 34%, 41%);
+      padding: 60px;
+      text-align: center;
+      color: hsl(167, 40%, 24%);
+    }
+
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-nav a {
+      color: hsl(167, 40%, 24%);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover {
+      color: white;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-icons a {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 50%;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+
+    .social-icons a:hover {
+      background-color: rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">sunnyside</div>
+    <nav>
+      <span>About</span>
+      <span>Services</span>
+      <span>Projects</span>
+      <button class="contact-btn">Contact</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>We are creatives</h1>
+    <div class="arrow">↓</div>
+  </section>
+
+  <section class="section">
+    <div class="section-content">
+      <h2>Transform your brand</h2>
+      <p>We are a full-service creative agency specializing in helping brands grow fast. Engage your clients through compelling visuals that do most
+        
+        
+        of the marketing for you.</p>
+      <div class="learn-more">Learn more</div>
+    </div>
+    <div class="section-image" style="background-image: url('images/desktop/image-transform.jpg');"></div>
+  </section>
+
+  <section class="section" style="flex-direction: row-reverse;">
+    <div class="section-content">
+      <h2>Stand out to the right audience</h2>
+      <p>Using a collaborative formula of designers, researchers, photographers, videographers, and copywriters, we'll build and extend your brand in digital places.</p>
+      <div class="learn-more">Learn more</div>
+    </div>
+    <div class="section-image" style="background-image: url('images/desktop/image-stand-out.jpg');"></div>
+  </section>
+
+  <section class="services">
+    <div class="service" style="background-image: url('images/desktop/image-graphic-design.jpg');">
+      <h3>Graphic design</h3>
+      <p>Great design makes you memorable. We deliver artwork that underscores your brand message and captures potential clients' attention.</p>
+    </div>
+    <div class="service" style="background-image: url('images/desktop/image-photography.jpg'); background-color: rgba(0, 0, 0, 0.3); background-blend-mode: multiply;">
+      <h3>Photography</h3>
+      <p>Increase your credibility by getting the most stunning, high-quality photos that improve your business image.</p>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h3>Client testimonials</h3>
+    <div class="testimonials-container">
+      <div class="testimonial">
+        <img src="images/image-emily.jpg" alt="Emily">
+        <p>We put our trust in Sunnyside and they delivered, making sure our needs were met and deadlines were always hit.</p>
+        <h4>Emily R.</h4>
+        <span>Marketing Director</span>
+      </div>
+      <div class="testimonial">
+        <img src="images/image-thomas.jpg" alt="Thomas">
+        <p>Sunnyside's enthusiasm coupled with their keen interest in our brand's success made it a satisfying and enjoyable experience.</p>
+        <h4>Thomas S.</h4>
+        <span>Chief Operating Officer</span>
+      </div>
+      <div class="testimonial">
+        <img src="images/image-jennie.jpg" alt="Jennie">
+        <p>Incredible end result! Our sales increased over 400% when we worked with Sunnyside. Highly recommended!</p>
+        <h4>Jennie F.</h4>
+        <span>Business Owner</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <img src="images/desktop/image-gallery-milkbottles.jpg" alt="Gallery">
+    <img src="images/desktop/image-gallery-orange.jpg" alt="Gallery">
+    <img src="images/desktop/image-gallery-cone.jpg" alt="Gallery">
+    <img src="images/desktop/image-gallery-sugarcubes.jpg" alt="Gallery">
+  </section>
+
+  <footer>
+    <div class="footer-logo">sunnyside</div>
+    <nav class="footer-nav">
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Projects</a>
+    </nav>
+    <div class="social-icons">
+      <a href="#">f</a>
+      <a href="#">i</a>
+      <a href="#">t</a>
+      <a href="#">p</a>
+    </div>
+  </footer>
+
+</body>
+</html>

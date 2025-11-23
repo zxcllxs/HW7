@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Центрирование по центру экрана */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Кнопка в правом нижнем углу */
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        /* Адаптивный контейнер */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Для мобильных */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .floating-btn {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Добро пожаловать на сайт!</h1>
+        <p>Этот текст идеально отцентрирован по центру экрана</p>
+        <button style="margin-top: 20px; padding: 10px 20px;">Начать</button>
+    </div>
+
+    <div class="container">
+        <h2>Остальной контент</h2>
+        <p>Этот контейнер адаптируется под разные экраны</p>
+    </div>
+
+    <div class="floating-btn">
+        Написать нам
+    </div>
+
+    <script>
+        // Покажем размеры экрана
+        console.log("Ваш экран:", window.innerWidth, "x", window.innerHeight);
+        
+        // Можно показать пользователю
+        window.addEventListener('load', function() {
+            const sizeInfo = document.createElement('div');
+            sizeInfo.style.position = 'fixed';
+            sizeInfo.style.top = '10px';
+            sizeInfo.style.left = '10px';
+            sizeInfo.style.background = 'rgba(0,0,0,0.7)';
+            sizeInfo.style.color = 'white';
+            sizeInfo.style.padding = '5px';
+            sizeInfo.style.zIndex = '10000';
+            sizeInfo.textContent = `Экран: ${window.innerWidth} x ${window.innerHeight}`;
+            document.body.appendChild(sizeInfo);
+        });
+    </script>
+</body>
+</html>

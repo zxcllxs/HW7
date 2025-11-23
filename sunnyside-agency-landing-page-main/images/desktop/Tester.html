@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.container {
+    position: relative; /* Для absolute детей */
+    border: 2px solid blue;
+    padding: 20px;
+    margin: 50px;
+    height: 300px;
+}
+
+.normal-box {
+    background: lightgreen;
+    padding: 10px;
+    margin: 10px;
+}
+
+.relative-box {
+    position: relative;
+    background: lightyellow;
+    top: 20px;
+    left: 30px;
+    /* Заметье: следующий блок не сдвинулся! */
+}
+
+.absolute-box {
+    position: absolute;
+    background: lightcoral;
+    top: 10px;
+    right: 10px;
+    width: 100px;
+    height: 50px;
+}
+
+.fixed-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: blue;
+    color: white;
+    padding: 10px;
+}
+
+.sticky-header {
+    position: sticky;
+    top: 0;
+    background: darkblue;
+    color: white;
+    padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="fixed-button">Fixed Button</div>
+
+<div class="sticky-header">Sticky Header - прилипнет при скролле</div>
+
+<div class="container">
+    <div class="normal-box">Normal Box 1</div>
+    <div class="relative-box">Relative Box (сдвинут)</div>
+    <div class="normal-box">Normal Box 2 (не сдвинут!)</div>
+    <div class="absolute-box">Absolute Box</div>
+</div>
+
+<div style="height: 1000px;">Проскролльте чтобы увидеть sticky в действии</div>
+
+</body>
+</html>
